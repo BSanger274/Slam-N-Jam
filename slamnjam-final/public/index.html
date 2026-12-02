@@ -7,7 +7,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SLAM-N-JAM | 2026 Live Tournament Tracker</title>
-<meta name="description" content="Slam-N-Jam — a 17-team NCAA March Madness fantasy draft league. Live standings, scores, bracket, and player stats.">
+<meta name="description" content="Slam-N-Jam: a 17-team NCAA March Madness fantasy draft league. Live standings, scores, bracket, and player stats.">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="SLAM-N-JAM | March Madness Draft League">
@@ -56,9 +56,9 @@ nav{display:flex;gap:2px;overflow-x:auto}
 
 /* ── LAYOUT ── */
 main{max-width:1440px;margin:0 auto;padding:20px;position:relative;z-index:1}
-.page{display:none;animation:fadeIn .25s ease}
+.page{display:none;animation:fadeIn .22s cubic-bezier(0.16,1,0.3,1)}
 .page.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* ── BANNER ── */
 .banner{background:linear-gradient(135deg,var(--dark3),var(--surface));border:1px solid var(--border);border-radius:14px;padding:26px 30px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;overflow:hidden;position:relative}
@@ -238,7 +238,7 @@ button.nb.active #dashboard-logo { opacity:1 !important; stroke:#ff6b00; }
   border: 1px solid rgba(255,107,0,.35);
   border-radius: 18px 18px 0 0;
   transform: translateY(100%);
-  transition: transform .32s cubic-bezier(.4,0,.2,1);
+  transition: transform .3s cubic-bezier(0.16,1,0.3,1);
   max-height: 82vh; overflow-y: auto;
   box-shadow:
     0 -8px 40px rgba(0,0,0,.7),
@@ -534,7 +534,39 @@ body.scroll-locked{position:fixed;width:100%;overflow-y:scroll;}
   .tci{animation:none!important}
   .page{animation:none}
   .pf{transition:none}
+  .tgrid .tc,.rgrid .pc{animation:none}
 }
+
+/* ── TEXT WRAP BALANCE ── */
+.btitle,.dn,.bkt-title,.oh-cd-title{text-wrap:balance}
+
+/* ── TICKER EDGE FADE ── */
+.ticker-track-wrap{
+  -webkit-mask-image:linear-gradient(to right,transparent,black 48px,black calc(100% - 48px),transparent);
+  mask-image:linear-gradient(to right,transparent,black 48px,black calc(100% - 48px),transparent);
+}
+
+/* ── ACTIVE ROW TINT ── */
+.pr[onclick]:active,.tc:active,.hc:active{background:rgba(255,107,0,.06)!important}
+
+/* ── STAGGERED CARD FADE-IN ── */
+@keyframes cardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tgrid .tc{animation:cardIn .28s cubic-bezier(0.16,1,0.3,1) both}
+.tgrid .tc:nth-child(1){animation-delay:.02s}.tgrid .tc:nth-child(2){animation-delay:.04s}
+.tgrid .tc:nth-child(3){animation-delay:.06s}.tgrid .tc:nth-child(4){animation-delay:.08s}
+.tgrid .tc:nth-child(5){animation-delay:.10s}.tgrid .tc:nth-child(6){animation-delay:.12s}
+.tgrid .tc:nth-child(7){animation-delay:.14s}.tgrid .tc:nth-child(8){animation-delay:.16s}
+.tgrid .tc:nth-child(9){animation-delay:.18s}.tgrid .tc:nth-child(10){animation-delay:.20s}
+.tgrid .tc:nth-child(11){animation-delay:.22s}.tgrid .tc:nth-child(12){animation-delay:.24s}
+.tgrid .tc:nth-child(13){animation-delay:.26s}.tgrid .tc:nth-child(14){animation-delay:.28s}
+.tgrid .tc:nth-child(15){animation-delay:.30s}.tgrid .tc:nth-child(16){animation-delay:.32s}
+.tgrid .tc:nth-child(17){animation-delay:.34s}
+.rgrid .pc{animation:cardIn .22s cubic-bezier(0.16,1,0.3,1) both}
+.rgrid .pc:nth-child(1){animation-delay:.02s}.rgrid .pc:nth-child(2){animation-delay:.04s}
+.rgrid .pc:nth-child(3){animation-delay:.06s}.rgrid .pc:nth-child(4){animation-delay:.08s}
+.rgrid .pc:nth-child(5){animation-delay:.10s}.rgrid .pc:nth-child(6){animation-delay:.12s}
+.rgrid .pc:nth-child(7){animation-delay:.14s}.rgrid .pc:nth-child(8){animation-delay:.16s}
+.rgrid .pc:nth-child(9){animation-delay:.18s}.rgrid .pc:nth-child(10){animation-delay:.20s}
 
 </style>
 </head>
@@ -612,7 +644,7 @@ body.scroll-locked{position:fixed;width:100%;overflow-y:scroll;}
         <div class="oh-fact-text" id="oh-fact-text">Loading&hellip;</div>
         <div class="oh-fact-footer">
           <div class="oh-fact-dots" id="oh-fact-dots"></div>
-          <span class="oh-fact-hint">tap for next fact</span>
+          <span class="oh-fact-hint">Tap for Next Fact</span>
         </div>
       </div>
     </div>
@@ -3751,23 +3783,23 @@ document.addEventListener('keydown', e => {
   var F=[
     ["&#127919;","The First Four play-in games were added in 2011, expanding the field from 65 to 68 teams."],
     ["&#127942;","UCLA holds the record for most championships with 11 titles, including 7 consecutive from 1967 to 1973 under coach John Wooden."],
-    ["&#128562;","In 1985, 8-seed Villanova shot 78.6% from the field to upset 1-seed Georgetown in the title game -- still the most efficient championship performance ever."],
+    ["&#128562;","In 1985, 8-seed Villanova shot 78.6% from the field to upset 1-seed Georgetown in the title game – still the most efficient championship performance ever."],
     ["&#128250;","The term March Madness was coined by Illinois HS director Henry V. Porter in 1939, decades before the NCAA adopted the phrase."],
-    ["&#127922;","The odds of a perfect NCAA bracket are approximately 1 in 9.2 quintillion if picking randomly -- worse than winning the lottery twice."],
+    ["&#127922;","The odds of a perfect NCAA bracket are approximately 1 in 9.2 quintillion if picking randomly – worse than winning the lottery twice."],
     ["&#128293;","Only one team has ever finished a season undefeated: the 1976 Indiana Hoosiers went 32-0 under Bob Knight. No team has come close since."],
-    ["&#128202;","A 16-seed beat a 1-seed for the first time in 2018 -- UMBC defeated Virginia 74-54, still the biggest first-round upset in history."],
+    ["&#128202;","A 16-seed beat a 1-seed for the first time in 2018 – UMBC defeated Virginia 74-54, still the biggest first-round upset in history."],
     ["&#127775;","Christian Laettner's buzzer-beater against Kentucky in the 1992 Elite Eight is widely considered the greatest shot in tournament history."],
-    ["&#128176;","March Madness generates over $1 billion annually for the NCAA -- by far the organization's single largest revenue event."],
+    ["&#128176;","March Madness generates over $1 billion annually for the NCAA – by far the organization's single largest revenue event."],
     ["&#9889;","Sister Jean, Loyola-Chicago's 98-year-old chaplain, became one of the most famous faces of the 2018 tournament during their Cinderella Final Four run."],
     ["&#127891;","Duke's Mike Krzyzewski holds the all-time record for NCAA tournament wins with over 100 victories across 36 tournament appearances."],
     ["&#128290;","1-seeds have won the championship roughly 60 percent of the time since seeding was introduced in 1979."],
-    ["&#127925;","One Shining Moment has closed every NCAA championship broadcast since 1987 -- one of the most enduring traditions in sports television."],
-    ["&#128336;","The longest NCAA tournament game lasted 5 overtimes -- Cincinnati vs. Bradley in 1981 -- running nearly 3 hours."],
-    ["&#128205;","Dayton's UD Arena has hosted the First Four every year since 2011 -- the traditional opening stage of March Madness."],
+    ["&#127925;","One Shining Moment has closed every NCAA championship broadcast since 1987 – one of the most enduring traditions in sports television."],
+    ["&#128336;","The longest NCAA tournament game lasted 5 overtimes – Cincinnati vs. Bradley in 1981 – running nearly 3 hours."],
+    ["&#128205;","Dayton's UD Arena has hosted the First Four every year since 2011 – the traditional opening stage of March Madness."],
     ["&#129309;","The NIT launched a year before the NCAA tournament in 1938 and was initially considered the more prestigious event."],
-    ["&#127885;","A Cinderella run -- a seed of 10 or lower reaching the Sweet 16 -- happens in nearly every tournament and is the number one bracket buster."],
-    ["&#127920;","Americans wager an estimated $15 billion or more on March Madness brackets each year -- the largest single sports betting event in the US."],
-    ["&#127967;","The Final Four has been held in massive domes since the 1990s -- venues like Lucas Oil Stadium regularly seat 70,000 or more fans."],
+    ["&#127885;","A Cinderella run – a seed of 10 or lower reaching the Sweet 16 – happens in nearly every tournament and is the number one bracket buster."],
+    ["&#127920;","Americans wager an estimated $15 billion or more on March Madness brackets each year – the largest single sports betting event in the US."],
+    ["&#127967;","The Final Four has been held in massive domes since the 1990s – venues like Lucas Oil Stadium regularly seat 70,000 or more fans."],
     ["&#128521;","Nike, Adidas, and Under Armour each spend hundreds of millions sponsoring programs that appear in the tournament every year."]
   ];
   var idx=Math.floor(Math.random()*F.length);
