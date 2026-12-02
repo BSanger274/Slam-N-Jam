@@ -3061,6 +3061,35 @@ app.post('/api/admin/reset-season', requireAdmin, (req, res) => {
 });
 
 // ════════════════════════════════════════════════════════
+//  404 — unknown routes
+// ════════════════════════════════════════════════════════
+app.use((req, res) => {
+  res.status(404).send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 — Slam-N-Jam</title>
+<style>
+  body{margin:0;background:#080810;color:#EEEEF8;font-family:'Barlow',sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center}
+  h1{font-family:Georgia,serif;font-size:72px;margin:0 0 8px;color:#FF6B00}
+  p{color:#6A6A90;font-size:16px;margin:0 0 24px}
+  a{display:inline-block;padding:10px 24px;background:#FF6B00;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;font-size:14px;letter-spacing:1px}
+  a:hover{background:#e05d00}
+</style>
+</head>
+<body>
+  <div>
+    <div style="font-size:64px;margin-bottom:8px">🏀</div>
+    <h1>404</h1>
+    <p>That page isn't in the bracket.</p>
+    <a href="/">Back to Slam-N-Jam</a>
+  </div>
+</body>
+</html>`);
+});
+
+// ════════════════════════════════════════════════════════
 //  INIT DATA FILES
 // ════════════════════════════════════════════════════════
 if (!fs.existsSync(ROSTER_F))   writeJSON(ROSTER_F,   { teams: [] });

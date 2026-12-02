@@ -505,6 +505,11 @@ body.scroll-locked{position:fixed;width:100%;overflow-y:scroll;}
   .oh-f4logo img{height:72px}
 }
 
+/* ── TABULAR NUMBERS ── */
+.bst-n,.sb-v,.pts,.p-pts,.tc-pt,.dp,.pc-p,.rr-pts,.oh-cd-num,
+.game-log-pts,.roster-pts,.bs-pts,.do-pt,.modal-team-score,
+.sscore,.champ-pts{font-variant-numeric:tabular-nums}
+
 /* ── FOCUS OUTLINES ── */
 :focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .nb:focus-visible,.tab:focus-visible,.rr-tab:focus-visible,.rtab:focus-visible,
@@ -632,13 +637,13 @@ body.scroll-locked{position:fixed;width:100%;overflow-y:scroll;}
   <div class="g2">
     <div class="card">
       <div class="chd">
-        <span class="ctitle">🏆 Standings</span>
+        <span class="ctitle">Standings</span>
       </div>
       <table class="tbl"><thead><tr><th>#</th><th>Team</th><th style="text-align:center">Pts</th><th style="text-align:center">In</th></tr></thead>
       <tbody id="standings-body"></tbody></table>
     </div>
     <div class="card">
-      <div class="chd"><span class="ctitle">⭐ Top Individual Scorers</span></div>
+      <div class="chd"><span class="ctitle">Top Individual Scorers</span></div>
       <div class="cbody" id="top-scorers"></div>
     </div>
   </div>
@@ -796,7 +801,7 @@ body.scroll-locked{position:fixed;width:100%;overflow-y:scroll;}
     <div class="rtab" onclick="showRegion('west')">🔵 West</div>
     <div class="rtab" onclick="showRegion('south')">🟢 South</div>
     <div class="rtab" onclick="showRegion('midwest')">🔴 Midwest</div>
-    <div class="rtab" onclick="showRegion('final4')">🏆 Final Four</div>
+    <div class="rtab" onclick="showRegion('final4')">Final Four</div>
   </div>
   <div id="bracket-view"></div>
   <div class="do-strip">
