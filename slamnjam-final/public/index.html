@@ -7,6 +7,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SLAM-N-JAM | 2026 Live Tournament Tracker</title>
+<meta name="description" content="Slam-N-Jam — a 17-team NCAA March Madness fantasy draft league. Live standings, scores, bracket, and player stats.">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="SLAM-N-JAM | March Madness Draft League">
+<meta property="og:description" content="17-team NCAA tournament fantasy draft league. Live standings, scores, bracket, and player stats.">
+<meta property="og:image" content="/final-four-2027.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SLAM-N-JAM | March Madness Draft League">
+<meta name="twitter:description" content="17-team NCAA tournament fantasy draft league. Live standings, scores, bracket, and player stats.">
+<meta name="twitter:image" content="/final-four-2027.png">
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏀</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -29,7 +41,7 @@ header{background:rgba(8,8,16,.95);backdrop-filter:blur(20px);border-bottom:1px 
 .logo-text{font-family:'Bebas Neue',sans-serif;font-size:23px;letter-spacing:3px;color:var(--text)}
 .logo-text em{color:var(--orange);font-style:normal}
 nav{display:flex;gap:2px;overflow-x:auto}
-.nb{background:none;border:none;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:7px 13px;cursor:pointer;border-radius:6px;transition:all .2s;white-space:nowrap;flex-shrink:0}
+.nb{background:none;border:none;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:7px 13px;cursor:pointer;border-radius:6px;transition:color .2s,background .2s,transform .08s;white-space:nowrap;flex-shrink:0}
 .nb:hover,.nb.active{background:rgba(255,107,0,.12);color:var(--orange)}
 .nb.bkt{border:1px solid transparent}
 .nb.bkt:hover{background:rgba(255,255,255,.05);color:var(--text)}.nb.bkt.active{background:rgba(255,184,0,.1);border-color:var(--gold);color:var(--gold)}
@@ -100,7 +112,7 @@ main{max-width:1440px;margin:0 auto;padding:20px;position:relative;z-index:1}
 .pf{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width .6s}
 
 /* ── PLAYER ROWS ── */
-.prd-btn{padding:4px 10px;font-size:11px;font-weight:700;letter-spacing:.5px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .15s;white-space:nowrap}
+.prd-btn{padding:4px 10px;font-size:11px;font-weight:700;letter-spacing:.5px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:color .15s,border-color .15s,background .15s,transform .08s;white-space:nowrap}
 .prd-btn:hover{border-color:var(--orange);color:var(--orange)}
 .prd-btn.prd-active{background:var(--orange);border-color:var(--orange);color:#000}
 .pr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04);border-radius:6px;transition:background .15s}
@@ -116,7 +128,7 @@ main{max-width:1440px;margin:0 auto;padding:20px;position:relative;z-index:1}
 
 /* ── TEAM CARDS ── */
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.tc{background:var(--dark3);border:1px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:all .2s}
+.tc{background:var(--dark3);border:1px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .15s}
 .tc:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,107,0,.1)}
 .tc-rk{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:2px}
 .tc-nm{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px}
@@ -127,7 +139,7 @@ main{max-width:1440px;margin:0 auto;padding:20px;position:relative;z-index:1}
 .dhd{background:linear-gradient(135deg,var(--dark3),var(--surface));border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
 .dn{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:3px}
 .dp{font-family:'Bebas Neue',sans-serif;font-size:50px;color:var(--orange);line-height:1}
-.back{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;padding:6px 12px;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;margin-bottom:14px;transition:all .2s}
+.back{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;padding:6px 12px;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;margin-bottom:14px;transition:color .2s,border-color .2s,transform .08s}
 .back:hover{border-color:var(--orange);color:var(--orange)}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .pc{background:var(--surface);border:1.5px solid rgba(0,200,100,.22);border-radius:9px;padding:12px 14px;transition:border-color .2s;position:relative;min-height:118px}
@@ -206,7 +218,7 @@ main{max-width:1440px;margin:0 auto;padding:20px;position:relative;z-index:1}
 
 /* Region tabs */
 .rtabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
-.rtab{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;padding:6px 14px;border-radius:16px;cursor:pointer;transition:all .2s}
+.rtab{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;padding:6px 14px;border-radius:16px;cursor:pointer;transition:color .2s,border-color .2s,background .2s,transform .08s}
 .rtab.active,.rtab:hover{background:rgba(255,184,0,.1);border-color:var(--gold);color:var(--gold)}
 
 /* History logo active/hover */
@@ -409,7 +421,7 @@ button.nb.active #dashboard-logo { opacity:1 !important; stroke:#ff6b00; }
 .fi{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:9px 12px;color:var(--text);font-family:'Barlow',sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s}
 .fi:focus{border-color:var(--orange)}
 textarea.fi{resize:vertical;min-height:110px;font-size:12px;font-family:monospace}
-.btn{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:9px 20px;border-radius:7px;border:none;cursor:pointer;transition:all .2s}
+.btn{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:9px 20px;border-radius:7px;border:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .08s}
 .btn-p{background:var(--orange);color:#fff}.btn-p:hover{background:#e05d00;transform:translateY(-1px)}
 .btn-s{background:var(--surface);border:1px solid var(--border);color:var(--text)}.btn-s:hover{border-color:var(--orange);color:var(--orange)}
 .btn-d{background:rgba(255,61,90,.12);border:1px solid var(--red);color:var(--red)}.btn-d:hover{background:rgba(255,61,90,.22)}
@@ -417,7 +429,7 @@ textarea.fi{resize:vertical;min-height:110px;font-size:12px;font-family:monospac
 .alert.ok{background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);color:var(--green);display:block}
 .alert.err{background:rgba(255,61,90,.1);border:1px solid rgba(255,61,90,.3);color:var(--red);display:block}
 .tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
-.tab{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;padding:6px 14px;border-radius:16px;cursor:pointer;transition:all .2s}
+.tab{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;padding:6px 14px;border-radius:16px;cursor:pointer;transition:color .2s,border-color .2s,background .2s,transform .08s}
 .tab.active,.tab:hover{background:rgba(255,107,0,.12);border-color:var(--orange);color:var(--orange)}
 .ov-item{display:flex;align-items:center;gap:10px;padding:7px 10px;background:var(--surface);border-radius:7px;margin-bottom:5px;font-size:12px}
 #login-wrap{max-width:380px;margin:70px auto;text-align:center}
@@ -491,6 +503,32 @@ body.scroll-locked{position:fixed;width:100%;overflow-y:scroll;}
   .oh-countdown{flex-direction:column !important;align-items:flex-start !important;gap:10px !important}
   .oh-f4logo{margin-top:2px}
   .oh-f4logo img{height:72px}
+}
+
+/* ── FOCUS OUTLINES ── */
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.nb:focus-visible,.tab:focus-visible,.rr-tab:focus-visible,.rtab:focus-visible,
+.prd-btn:focus-visible,.btn:focus-visible,.back:focus-visible,
+.hc:focus-visible,.tc:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.srch:focus-visible,.fi:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+
+/* ── BUTTON PRESS STATE ── */
+.nb:active,.tab:active,.rr-tab:active,.rtab:active,.prd-btn:active,
+.btn:active,.back:active,.tc:active,.hc:active,
+.sb.clickable:active,.pr[onclick]:active,.spr:active{transform:scale(0.96);transition:transform .08s ease}
+
+/* ── REDUCED MOTION ── */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .logo-ball{animation:none}
+  .ldot.live{animation:none;opacity:1;box-shadow:0 0 6px var(--green)}
+  .live-dot{animation:none;opacity:1}
+  .spinner{animation:none}
+  .hof-badge{animation:none}
+  .ticker-track{animation:none}
+  .tci{animation:none!important}
+  .page{animation:none}
+  .pf{transition:none}
 }
 
 </style>
