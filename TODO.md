@@ -37,7 +37,7 @@ Items from the Dec 2026 audit. Add a "Done" line when something ships.
 
 ## Remaining (optional future work)
 
-- [ ] **Aria labels on icon-only buttons** — Several icon buttons lack `aria-label`
-- [ ] **Numbers that roll/count up** — Scores could animate to new values (requires JS changes)
-- [ ] **Score flash on update** — Brief color pulse when a value changes (JS changes)
+- [x] **Aria labels on icon-only buttons** — Added `aria-label="Close"` to H2H, box score, and roster modal close buttons
+- [x] **Numbers that roll/count up** — `countUp()` helper + updated `set()` to animate integer values over 500ms with ease-out cubic; respects `prefers-reduced-motion`
+- [x] **Score flash on update** — `scoreFlash` keyframe pulses green on value change; respects `prefers-reduced-motion`
 - [ ] **sitemap.xml** — Not needed for private league but would complete the SEO setup
